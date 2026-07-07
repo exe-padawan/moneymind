@@ -1,81 +1,201 @@
-# MoneyMind V1
+# MoneyMind
 
-This project is intentionally small and beginner-friendly.
+> AI-powered personal finance analysis with local LLMs.
 
-It does only these things for Version 1:
+MoneyMind is a privacy-first personal finance platform that transforms bank statements into actionable financial insights. By combining transaction analysis with locally hosted large language models (LLMs), MoneyMind helps users understand spending habits, identify saving opportunities, and make informed financial decisions—without sending sensitive financial data to external AI services.
 
-- upload a bank statement PDF
-- extract text from the PDF
-- find simple transactions
-- save them in a SQLite database
-- show them in a simple webpage
+---
 
-## Simple project structure
+## Key Features
 
-- [app.py](app.py) — the main file for the backend and webpage
-- [requirements.txt](requirements.txt) — the Python packages needed for this version
-- [uploads](uploads) — folder where uploaded PDF files are stored
-- [transactions.db](transactions.db) — SQLite database created when the app runs
+### Current (V1)
 
-## Why each file exists
+* Upload bank statement PDFs
+* Automatic transaction extraction
+* Expense categorization
+* Spending summary dashboard
+* AI-generated financial insights using a locally hosted LLM
+* Local-first architecture for enhanced privacy
 
-### [app.py](app.py)
+### Planned
 
-Purpose:
-- This is the main app file.
+* Financial Health Score
+* Goal-based savings planner
+* Monthly spending forecasts
+* Personalized budgeting recommendations
+* Conversational AI financial assistant
+* Multi-bank statement support
+* Investment tracking
+* Recurring expense detection
+* Subscription management
+* User authentication and cloud sync
 
-Why it exists:
-- It keeps everything in one place so a beginner can read the whole project easily.
+---
 
-What goes inside it:
-- FastAPI app setup
-- a simple homepage
-- PDF upload handling
-- PDF text extraction
-- transaction parsing
-- saving transactions to SQLite
+## Why MoneyMind?
 
-### [requirements.txt](requirements.txt)
+Most finance applications answer:
 
-Purpose:
-- Lists the Python packages needed to run the project.
+> **"Where did my money go?"**
 
-Why it exists:
-- It makes setup simple.
+MoneyMind aims to answer:
 
-What goes inside it:
-- FastAPI
-- Uvicorn
-- pypdf
+* Why are you overspending?
+* Which habits are preventing you from reaching your goals?
+* What changes will have the biggest financial impact?
+* How long until you can afford your next major purchase?
+* What spending patterns should you pay attention to?
 
-### [uploads](uploads)
+Rather than acting as a budgeting tool, MoneyMind is designed to function as an AI-powered financial analyst.
 
-Purpose:
-- Stores uploaded PDF files temporarily.
+---
 
-Why it exists:
-- It is simple and easy to understand.
+## Architecture
 
-What goes inside it:
-- PDF files you upload while testing the app
-
-### [transactions.db](transactions.db)
-
-Purpose:
-- Stores the parsed transactions.
-
-Why it exists:
-- This is the database for Version 1.
-
-What goes inside it:
-- One table with transaction text and amounts
-
-## How to run it
-
-```bash
-pip install -r requirements.txt
-uvicorn app:app --reload
+```text
+                        +----------------------+
+                        |  Bank Statement PDF  |
+                        +----------+-----------+
+                                   |
+                                   v
+                      +-------------------------+
+                      |   PDF Parsing Engine    |
+                      +-----------+-------------+
+                                  |
+                                  v
+                     +---------------------------+
+                     | Transaction Normalization |
+                     +-----------+---------------+
+                                 |
+                                 v
+                       +---------------------+
+                       | SQLite Database     |
+                       +----------+----------+
+                                  |
+             +--------------------+--------------------+
+             |                                         |
+             v                                         v
++---------------------------+          +----------------------------+
+| Analytics Engine          |          | Local LLM (Ollama)         |
+| - Spending Trends         |          | - Financial Analysis       |
+| - Categories              |          | - Recommendations          |
+| - Cash Flow               |          | - Goal Planning            |
++-------------+-------------+          +-------------+--------------+
+              \                             /
+               \                           /
+                +------------+------------+
+                             |
+                             v
+                  +------------------------+
+                  | Web Dashboard / API    |
+                  +------------------------+
 ```
 
-Then open http://127.0.0.1:8000
+---
+
+## Tech Stack
+
+### Backend
+
+* Python
+* FastAPI
+* SQLAlchemy
+* SQLite (PostgreSQL planned)
+
+### AI
+
+* Ollama
+* Local Open-Weight Language Models
+* Prompt Engineering
+* Retrieval-Augmented Generation (planned)
+
+### Data Processing
+
+* PyMuPDF
+* Pandas
+
+### Frontend
+
+* HTML
+* CSS
+* JavaScript
+
+Future versions may migrate to React.
+
+---
+
+## Roadmap
+
+### Version 1
+
+* [ ] Upload bank statement PDFs
+* [ ] Extract transactions
+* [ ] Store transactions in SQLite
+* [ ] Categorize expenses
+* [ ] Generate AI financial summaries
+* [ ] Basic dashboard
+
+### Version 2
+
+* [ ] Interactive analytics dashboard
+* [ ] Spending trends
+* [ ] Category breakdowns
+* [ ] Budget tracking
+* [ ] Search and filtering
+
+### Version 3
+
+* [ ] Goal planning
+* [ ] Savings recommendations
+* [ ] Financial Health Score
+* [ ] Spending forecasts
+* [ ] Subscription detection
+* [ ] AI financial assistant
+
+### Future
+
+* [ ] Multi-user support
+* [ ] Investment portfolio tracking
+* [ ] Mobile application
+* [ ] Real-time transaction ingestion
+* [ ] Multi-model AI support
+* [ ] Self-hosted deployment with Docker
+
+---
+
+## Privacy
+
+MoneyMind follows a **local-first** philosophy.
+
+* Financial documents remain on the user's machine.
+* AI analysis is performed using locally hosted language models.
+* No financial information is transmitted to third-party AI providers by default.
+
+---
+
+## Project Goals
+
+MoneyMind is being developed as an exploration of:
+
+* AI-assisted financial analysis
+* Local LLM integration
+* Backend system design
+* Document processing pipelines
+* AI-powered automation
+* Modern Python development
+
+---
+
+## Contributing
+
+Contributions, feature requests, and discussions are welcome.
+
+If you'd like to contribute:
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Commit your changes.
+4. Open a pull request.
+
+---
 

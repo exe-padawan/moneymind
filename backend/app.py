@@ -7,7 +7,7 @@ def extract_from_statement(file_path: str):
 
 
 
-def transaction_logger(table):
+def transactions_logger(table):
     if not table or len(table) < 2:
         return []
     transactions = []
@@ -21,7 +21,7 @@ def transaction_logger(table):
 
 def main():
     table = extract_from_statement("/Users/jayantjhangiani/projects/moneymind/statements/jayant_test_statement.pdf")
-    transaction = transaction_logger(table)
+    transactions = transactions_logger(table)
 
 if __name__ == "__main__":
     main()
