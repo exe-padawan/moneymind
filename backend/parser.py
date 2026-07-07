@@ -18,10 +18,4 @@ def transactions_logger(table):
     return transactions
 
 
-
-def main():
-    table = extract_from_statement("/Users/jayantjhangiani/projects/moneymind/statements/jayant_test_statement.pdf")
-    transactions = transactions_logger(table)
-
-if __name__ == "__main__":
-    main()
+print("Parser module loaded successfully.")

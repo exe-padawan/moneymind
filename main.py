@@ -1,12 +1,15 @@
-def extract_from_statement(statement_path):
-    raise NotImplementedError("extract_from_statement is not implemented")
+from backend.parser import extract_from_statement
+from backend.parser import transactions_logger
 
-def transactions_logger(table):
-    raise NotImplementedError("transactions_logger is not implemented")
 
 def main():
-    table = extract_from_statement("/Users/jayantjhangiani/projects/moneymind/statements/jayant_test_statement.pdf")
+    pdf_path = "statements/jayant_test_statement.pdf"
+
+    table = extract_from_statement(pdf_path)
     transactions = transactions_logger(table)
+
+   
+
 
 if __name__ == "__main__":
     main()
